@@ -1,0 +1,70 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  check:
+    # 轻量检查：语法 + 配置完整性 + 运行配置有效性
+    # 不跑完整训练（需要 GPU + 数小时），只保证仓库处于可运行状态
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install check dependencies
+        run: pip install --quiet pyyaml
+
+      - name: Syntax check
+        run: |
+          python -m compileall -q scripts/ && echo "all scripts compile OK"
+
+      - name: Config sanity check
+        run: |
+          python - <<'PY'
+          import glob, sys, yaml
+          bad = 0
+          for f in sorted(glob.glob("configs/*.yaml")):
+              try:
+                  cfg = yaml.safe_load(open(f, encoding="utf-8"))
+                  assert "task" in cfg, f"{f}: missing 'task'"
+                  assert "model" in cfg["task"], f"{f}: missing 'task.model'"
+                  assert "dataset" in cfg["task"], f"{f}: missing 'task.dataset'"
+                  print(f"  OK  {f}")
+              except Exception as e:
+                  print(f"  ERR {f}: {e}")
+                  bad += 1
+          sys.exit(1 if bad else 0)
+          PY
+
+      - name: Verify PyCharm run configurations
+        run: |
+          python - <<'PY'
+          import glob, os, sys
+          import xml.etree.ElementTree as ET
+          missing = []
+          for f in sorted(glob.glob(".idea/runConfigurations/*.xml")):
+              cfg = ET.parse(f).getroot().find("configuration")
+              script = cfg.find("./option[@name='SCRIPT_NAME']").get("value")
+              script = script.replace("$PROJECT_DIR$", ".")
+              if not os.path.exists(script):
+                  missing.append((f, script))
+              else:
+                  print(f"  OK  {os.path.basename(f)} -> {script}")
+          if missing:
+              for f, s in missing:
+                  print(f"  ERR {f}: script not found: {s}")
+              sys.exit(1)
+          PY
+
+      - name: Results present
+        run: |
+          test -f results/metrics.csv || { echo "results/metrics.csv missing"; exit 1; }
+          ls -la results/figures/ | head -8
+          echo "results OK"
