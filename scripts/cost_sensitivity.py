@@ -20,6 +20,11 @@ import os
 import pickle
 import sys
 
+# 可复现性：qlib 回测遍历 set，迭代顺序依赖 Python 的 hash 随机化，
+# 不同进程会因浮点累加顺序不同而产生 1e-16 级差异，并经现金反馈环放大。
+# 固定 PYTHONHASHSEED 后回测结果逐位一致。详见 run_experiment.py 的说明。
+os.environ.setdefault("PYTHONHASHSEED", "0")
+
 import numpy as np
 import pandas as pd
 
@@ -41,11 +46,17 @@ EXPERIMENTS = ["lightgbm_alpha158", "lstm_alpha360", "transformer_alpha360",
 
 
 def metrics_from_report(pm) -> dict:
-    """口径与 run_experiment.py::collect_metrics 完全一致。"""
-    ret_daily = pm["return"]
-    nav = (1.0 + ret_daily).cumprod()
-    initial = float(pm["account"].iloc[0])
-    final = float(pm["account"].iloc[-1])
+    """口径与 run_experiment.py::collect_metrics 完全一致。
+
+    注意：qlib 的 report["return"] 是**成本前**的收益（account.py 里把当日成本
+    加回去了），真正的含成本净值是 report["account"]。
+    所以这里统一从 account 序列推导日净收益率。
+    """
+    acct = pm["account"].astype(float)
+    ret_daily = acct.pct_change().fillna(0.0)
+    nav = acct / acct.iloc[0]
+    initial = float(acct.iloc[0])
+    final = float(acct.iloc[-1])
     total_return = final / initial - 1.0
     annual_return = (final / initial) ** (252 / len(nav)) - 1.0
     max_drawdown = float((nav / nav.cummax() - 1).min())
@@ -53,11 +64,17 @@ def metrics_from_report(pm) -> dict:
     sharpe = float(ret_daily.mean() / std * np.sqrt(244)) if std else float("nan")
     bnav = (1.0 + pm["bench"]).cumprod() if "bench" in pm.columns else None
     bench_ret = float(bnav.iloc[-1] - 1) if bnav is not None else None
+    # 成本前（gross）对照
+    gross = pm["return"].astype(float)
+    gnav = (1.0 + gross).cumprod()
     return {
         "total_return": total_return * 100,
         "annual_return": annual_return * 100,
         "max_drawdown": max_drawdown * 100,
         "sharpe": sharpe,
+        "gross_annual_return": (gnav.iloc[-1] ** (252 / len(gnav)) - 1) * 100,
+        "gross_sharpe": float(gross.mean() / gross.std() * np.sqrt(244))
+                        if gross.std() else float("nan"),
         "total_cost": float(pm["total_cost"].iloc[-1]),
         "daily_turnover": float(pm["turnover"].mean()),
         "benchmark_return": bench_ret * 100 if bench_ret is not None else None,
@@ -153,10 +170,18 @@ def main():
                                             for r in row)))
 
     print()
-    print("  夏普")
+    print("  夏普（含成本口径）")
     print("  %-26s %s" % ("", " ".join("%14s" % l for l in labels)))
     for exp, row in table.items():
         print("  %-26s %s" % (exp, " ".join("%14.3f" % r[1]["sharpe"] for r in row)))
+
+    print()
+    print("  年化收益(%)：成本前 vs 含成本（差额即成本的影响）")
+    print("  %-26s %14s %14s %14s" % ("实验", "成本前年化%", "含成本年化%", "差额(百分点)"))
+    for exp, row in table.items():
+        g = row[1][1]["gross_annual_return"]
+        n = row[1][1]["annual_return"]
+        print("  %-26s %14.2f %14.2f %14.2f" % (exp, g, n, n - g))
 
     out = os.path.join(RESULTS, "cost_sensitivity.json")
     with open(out, "w", encoding="utf-8") as f:

@@ -1,0 +1,446 @@
+{
+  "scenarios": [
+    [
+      "零成本（理想）",
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      "本项目设定 5/15bp",
+      0.0005,
+      0.0015,
+      5.0
+    ],
+    [
+      "单边 10bp",
+      0.001,
+      0.001,
+      5.0
+    ],
+    [
+      "单边 20bp（悲观）",
+      0.002,
+      0.002,
+      5.0
+    ],
+    [
+      "单边 30bp（极端）",
+      0.003,
+      0.003,
+      5.0
+    ]
+  ],
+  "results": {
+    "lightgbm_alpha158": [
+      [
+        "零成本（理想）",
+        {
+          "total_return": 142.22834067196177,
+          "annual_return": 29.170984461477257,
+          "max_drawdown": -23.51235289012067,
+          "sharpe": 1.2250522384003344,
+          "gross_annual_return": 29.170984461477257,
+          "gross_sharpe": 1.2250522384003342,
+          "total_cost": 0.0,
+          "daily_turnover": 0.19512531608126896,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 100.38745398564551,
+          "n_days": 871
+        }
+      ],
+      [
+        "本项目设定 5/15bp",
+        {
+          "total_return": 104.43648006794123,
+          "annual_return": 22.98483639180171,
+          "max_drawdown": -25.28158567892671,
+          "sharpe": 1.0121285749835631,
+          "gross_annual_return": 29.154321335941024,
+          "gross_sharpe": 1.2249953818101391,
+          "total_cost": 23414443.859751835,
+          "daily_turnover": 0.19487537520108966,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 62.595593381624965,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 10bp",
+        {
+          "total_return": 104.36471770711621,
+          "annual_return": 22.972344550605662,
+          "max_drawdown": -25.285635656875762,
+          "sharpe": 1.0116232333567459,
+          "gross_annual_return": 29.1556018297622,
+          "gross_sharpe": 1.224990597096462,
+          "total_cost": 23439352.07221252,
+          "daily_turnover": 0.1948846733592613,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 62.523831020799946,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 20bp（悲观）",
+        {
+          "total_return": 72.48262649620267,
+          "annual_return": 17.08352425081545,
+          "max_drawdown": -27.417399180741022,
+          "sharpe": 0.7984146344036357,
+          "gross_annual_return": 29.13927778128351,
+          "gross_sharpe": 1.224916790500131,
+          "total_cost": 42805754.218004175,
+          "daily_turnover": 0.19464110884247088,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 30.641739809886403,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 30bp（极端）",
+        {
+          "total_return": 45.628429301134865,
+          "annual_return": 11.488688818289084,
+          "max_drawdown": -30.137485083423876,
+          "sharpe": 0.5854254061732856,
+          "gross_annual_return": 29.121957290879564,
+          "gross_sharpe": 1.22482957489784,
+          "total_cost": 58780667.02083699,
+          "daily_turnover": 0.1943945162863875,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 3.787542614818598,
+          "n_days": 871
+        }
+      ]
+    ],
+    "lstm_alpha360": [
+      [
+        "零成本（理想）",
+        {
+          "total_return": 136.33176519772596,
+          "annual_return": 28.25325361070805,
+          "max_drawdown": -24.012329590822322,
+          "sharpe": 1.284647093891513,
+          "gross_annual_return": 28.253253610708118,
+          "gross_sharpe": 1.284647093891511,
+          "total_cost": 0.0,
+          "daily_turnover": 0.18485440114824056,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 94.49087851140969,
+          "n_days": 871
+        }
+      ],
+      [
+        "本项目设定 5/15bp",
+        {
+          "total_return": 101.24504601972681,
+          "annual_return": 22.426256333370386,
+          "max_drawdown": -26.31143152650931,
+          "sharpe": 1.0645129726678142,
+          "gross_annual_return": 28.232380359285592,
+          "gross_sharpe": 1.2846207370045124,
+          "total_cost": 22458941.65136494,
+          "daily_turnover": 0.1845572008535166,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 59.40415933341055,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 10bp",
+        {
+          "total_return": 101.169338643966,
+          "annual_return": 22.412929467920662,
+          "max_drawdown": -26.31057140655094,
+          "sharpe": 1.0639484260892753,
+          "gross_annual_return": 28.234001619033265,
+          "gross_sharpe": 1.2846269120963834,
+          "total_cost": 22488244.283475574,
+          "daily_turnover": 0.1845651726596266,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 59.32845195764973,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 20bp（悲观）",
+        {
+          "total_return": 71.31684577573618,
+          "annual_return": 16.854017483448303,
+          "max_drawdown": -28.52815413979295,
+          "sharpe": 0.8434781808147622,
+          "gross_annual_return": 28.214086964935525,
+          "gross_sharpe": 1.2846000413924168,
+          "total_cost": 41246906.42929895,
+          "daily_turnover": 0.18427377882525584,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 29.475959089419916,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 30bp（极端）",
+        {
+          "total_return": 45.96179571554542,
+          "annual_return": 11.562468354816623,
+          "max_drawdown": -31.341807991407666,
+          "sharpe": 0.6232432271578063,
+          "gross_annual_return": 28.193477130127008,
+          "gross_sharpe": 1.2845656391185787,
+          "total_cost": 56875323.131989084,
+          "daily_turnover": 0.18398016835737538,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 4.1209090292291535,
+          "n_days": 871
+        }
+      ]
+    ],
+    "transformer_alpha360": [
+      [
+        "零成本（理想）",
+        {
+          "total_return": 42.48830100349077,
+          "annual_return": 10.78776548380118,
+          "max_drawdown": -27.222969164335453,
+          "sharpe": 0.6100942128975917,
+          "gross_annual_return": 10.787765483801115,
+          "gross_sharpe": 0.6100942128975915,
+          "total_cost": 0.0,
+          "daily_turnover": 0.17347149464044592,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 0.6474143171745013,
+          "n_days": 871
+        }
+      ],
+      [
+        "本项目设定 5/15bp",
+        {
+          "total_return": 22.4396797801097,
+          "annual_return": 6.032225470544161,
+          "max_drawdown": -29.216455935984943,
+          "sharpe": 0.39055869456460546,
+          "gross_annual_return": 10.742577634513296,
+          "gross_sharpe": 0.6083667902689562,
+          "total_cost": 15951210.56755172,
+          "daily_turnover": 0.17303754841196817,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": -19.401206906206568,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 10bp",
+        {
+          "total_return": 22.389767595675124,
+          "annual_return": 6.019718055153511,
+          "max_drawdown": -29.21638901235245,
+          "sharpe": 0.3899591741256409,
+          "gross_annual_return": 10.7432273276729,
+          "gross_sharpe": 0.6083793967846785,
+          "total_cost": 15986565.798684027,
+          "daily_turnover": 0.17304561906162377,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": -19.451119090641143,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 20bp（悲观）",
+        {
+          "total_return": 5.198114598043957,
+          "annual_return": 1.4769485911876101,
+          "max_drawdown": -31.148671839925445,
+          "sharpe": 0.17045342836301894,
+          "gross_annual_return": 10.697662848731614,
+          "gross_sharpe": 0.6066198490500688,
+          "total_cost": 29593253.45930227,
+          "daily_turnover": 0.17261785413407077,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": -36.64277208827231,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 30bp（极端）",
+        {
+          "total_return": -9.516439893434514,
+          "annual_return": -2.8518295681127293,
+          "max_drawdown": -35.466524821253365,
+          "sharpe": -0.04841224473023748,
+          "gross_annual_return": 10.651041370491088,
+          "gross_sharpe": 0.6048140208118299,
+          "total_cost": 41177917.42044478,
+          "daily_turnover": 0.17218815316231173,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": -51.35732657975078,
+          "n_days": 871
+        }
+      ]
+    ],
+    "lstm_alpha360_small": [
+      [
+        "零成本（理想）",
+        {
+          "total_return": 96.9673539863112,
+          "annual_return": 21.667592703634007,
+          "max_drawdown": -29.55492740538961,
+          "sharpe": 1.081794905843518,
+          "gross_annual_return": 21.667592703633964,
+          "gross_sharpe": 1.0817949058435192,
+          "total_cost": 0.0,
+          "daily_turnover": 0.15980659345420953,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 55.12646729999493,
+          "n_days": 871
+        }
+      ],
+      [
+        "本项目设定 5/15bp",
+        {
+          "total_return": 71.24102280328373,
+          "annual_return": 16.8390518507181,
+          "max_drawdown": -31.498532605129714,
+          "sharpe": 0.8793855426584996,
+          "gross_annual_return": 21.60843571167943,
+          "gross_sharpe": 1.0802475768890671,
+          "total_cost": 18412319.618444346,
+          "daily_turnover": 0.15943383356771665,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 29.40013611696746,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 10bp",
+        {
+          "total_return": 71.1621898689591,
+          "annual_return": 16.82348712952959,
+          "max_drawdown": -31.500889841494818,
+          "sharpe": 0.8786575081826982,
+          "gross_annual_return": 21.607443367680922,
+          "gross_sharpe": 1.0801659395659589,
+          "total_cost": 18444405.382287223,
+          "daily_turnover": 0.15943913486785166,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 29.321303182642836,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 20bp（悲观）",
+        {
+          "total_return": 48.8276126017732,
+          "annual_return": 12.191833777020445,
+          "max_drawdown": -33.382538464888555,
+          "sharpe": 0.675829312841638,
+          "gross_annual_return": 21.546876261890404,
+          "gross_sharpe": 1.0785264791983105,
+          "total_cost": 34220419.89821845,
+          "daily_turnover": 0.15907001670798365,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": 6.98672591545693,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 30bp（极端）",
+        {
+          "total_return": 29.486112947950627,
+          "annual_return": 7.762760573285199,
+          "max_drawdown": -35.2020931809684,
+          "sharpe": 0.47332741156127844,
+          "gross_annual_return": 21.48588097837234,
+          "gross_sharpe": 1.076875949815137,
+          "total_cost": 47708574.73674113,
+          "daily_turnover": 0.1586992313274975,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": -12.35477373836564,
+          "n_days": 871
+        }
+      ]
+    ],
+    "transformer_alpha360_tuned": [
+      [
+        "零成本（理想）",
+        {
+          "total_return": 23.666773420148225,
+          "annual_return": 6.338587697006393,
+          "max_drawdown": -36.18835970850982,
+          "sharpe": 0.3890074681490142,
+          "gross_annual_return": 6.3385876970062816,
+          "gross_sharpe": 0.3890074681490174,
+          "total_cost": 0.0,
+          "daily_turnover": 0.1746951095456919,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": -18.174113266168042,
+          "n_days": 871
+        }
+      ],
+      [
+        "本项目设定 5/15bp",
+        {
+          "total_return": 6.1784134756388776,
+          "annual_return": 1.7496375198842617,
+          "max_drawdown": -38.409390482238436,
+          "sharpe": 0.1851950667557039,
+          "gross_annual_return": 6.305497813431948,
+          "gross_sharpe": 0.3876504441701969,
+          "total_cost": 13178437.886092935,
+          "daily_turnover": 0.17433780755528486,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": -35.66247321067739,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 10bp",
+        {
+          "total_return": 6.132908753035093,
+          "annual_return": 1.7370191967581716,
+          "max_drawdown": -38.40931176841491,
+          "sharpe": 0.18462160520401497,
+          "gross_annual_return": 6.30515310582116,
+          "gross_sharpe": 0.38762796446825565,
+          "total_cost": 13214753.886041695,
+          "daily_turnover": 0.17434551551933541,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": -35.70797793328117,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 20bp（悲观）",
+        {
+          "total_return": -8.865799335260627,
+          "annual_return": -2.6502335720979375,
+          "max_drawdown": -40.62708217725839,
+          "sharpe": -0.01925726126616867,
+          "gross_annual_return": 6.270461086825718,
+          "gross_sharpe": 0.3861934804058246,
+          "total_cost": 24511595.502109703,
+          "daily_turnover": 0.1739954086718225,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": -50.70668602157689,
+          "n_days": 871
+        }
+      ],
+      [
+        "单边 30bp（极端）",
+        {
+          "total_return": -21.702626489112497,
+          "annual_return": -6.833740393637311,
+          "max_drawdown": -44.69633386112595,
+          "sharpe": -0.2226231646298198,
+          "gross_annual_return": 6.234474816378643,
+          "gross_sharpe": 0.38470225523437535,
+          "total_cost": 34176835.611271895,
+          "daily_turnover": 0.1736447704873383,
+          "benchmark_return": 41.84088668631627,
+          "excess_return": -63.543513175428764,
+          "n_days": 871
+        }
+      ]
+    ]
+  }
+}

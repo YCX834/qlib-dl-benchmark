@@ -29,6 +29,26 @@ import os
 import pickle
 import time
 
+# --------------------------------------------------------------------------
+# 可复现性说明
+# --------------------------------------------------------------------------
+# qlib 的回测内部会遍历 set（例如 Exchange.get_all_stock() 返回 set），
+# 而 Python 的 set 迭代顺序依赖 hash 随机化（PYTHONHASHSEED）。
+# 不同进程会得到不同的迭代顺序 -> 浮点累加顺序不同 -> 1e-16 量级差异，
+# 再经「现金 -> 持仓规模 -> 成交额 -> 成本 -> 现金」的反馈环放大。
+#
+# 实测：lstm_alpha360_small 在未固定 seed 时，两次运行的年化收益相差 0.30 个
+# 百分点（16.54% vs 16.84%）；固定 PYTHONHASHSEED=0 后逐位完全一致。
+#
+# ⚠️ 关键：PYTHONHASHSEED 必须在 **解释器启动前** 由父进程设置才有效。
+#    在 Python 代码里 os.environ.setdefault 是无效的（hash 种子在解释器
+#    初始化时就固定了，实测 sys.flags.hash_randomization 仍为 1）。
+#    因此真正生效的途径是：
+#      - .idea/runConfigurations/*.xml 里的环境变量（PyCharm 在启动解释器前注入）
+#      - 仓库根目录的 run_experiment.bat（在启动 python 前 set）
+#    这里的 setdefault 仅作为对子进程（若脚本再 spawn python）的兜底。
+os.environ.setdefault("PYTHONHASHSEED", "0")
+
 import numpy as np
 import pandas as pd
 import yaml
