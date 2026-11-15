@@ -39,3 +39,6 @@ env/
 pycharm_dataconfig/
 pycharm_datalog/
 pycharm_datasystem/
+
+# 成本敏感性分析的中间缓存（回测报告，可重跑生成）
+results/_cost_cache/

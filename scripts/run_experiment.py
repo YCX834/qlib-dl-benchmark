@@ -331,10 +331,21 @@ def collect_metrics(recorder, name, elapsed, cfg) -> dict:
             # 老结构：{列名: Series}
             pm = pd.DataFrame(pm)
 
-        ret_daily = pm["return"]
-        nav = (1.0 + ret_daily).cumprod()
-        initial = pm["account"].iloc[0]
-        final = pm["account"].iloc[-1]
+        # ---- 日收益率序列：必须用【含成本】的口径 ----
+        # qlib 的 report["return"] 列是**成本前（gross）**的策略收益：
+        #   qlib/backtest/account.py 里写的是
+        #     return_rate = (now_earning + now_cost) / last_account_value
+        #   即它把当日成本**加回**，让该列与 evaluate.py 的旧定义保持一致。
+        #   真正含成本的是 report["account"]（账户净值）。
+        #
+        # 因此夏普 / 回撤 / 波动率若用 report["return"]，等于**在零成本下**
+        # 评价一个含成本的策略 —— 与本文件用 account 算的年化收益口径不一致。
+        # 这里统一从 account 序列推导日净收益率。
+        acct = pm["account"].astype(float)
+        ret_daily = acct.pct_change().fillna(0.0)
+        nav = acct / acct.iloc[0]
+        initial = acct.iloc[0]
+        final = acct.iloc[-1]
 
         m["initial_capital"] = float(initial)
         m["final_capital"] = float(final)
@@ -344,7 +355,7 @@ def collect_metrics(recorder, name, elapsed, cfg) -> dict:
         m["annual_return"] = round(
             float((final / initial) ** (252 / len(nav)) - 1) * 100, 4)
         m["max_drawdown"] = round(float((nav / nav.cummax() - 1).min()) * 100, 4)
-        # 日波动率（注意 return 列是**日**收益率，不是年化）
+        # 日波动率（基于含成本的日净收益率）
         m["daily_vol"] = round(float(ret_daily.std()) * 100, 4)
         m["annual_vol"] = round(float(ret_daily.std() * np.sqrt(244)) * 100, 4)
         m["sharpe"] = round(
@@ -353,6 +364,16 @@ def collect_metrics(recorder, name, elapsed, cfg) -> dict:
         m["total_cost"] = round(float(pm["total_cost"].iloc[-1]), 2)
         m["daily_turnover"] = round(float(pm["turnover"].mean()), 5)
         m["n_days"] = int(len(nav))
+        # 成本前（gross）口径的对照值，便于核对成本到底吃掉了多少
+        gross_ret = pm["return"].astype(float)
+        gross_nav = (1.0 + gross_ret).cumprod()
+        m["gross_annual_return"] = round(
+            float(gross_nav.iloc[-1] ** (252 / len(gross_nav)) - 1) * 100, 4)
+        m["gross_sharpe"] = round(
+            float(gross_ret.mean() / gross_ret.std() * np.sqrt(244)), 4
+        ) if gross_ret.std() else None
+        m["gross_max_drawdown"] = round(
+            float((gross_nav / gross_nav.cummax() - 1).min()) * 100, 4)
 
         # 基准 —— 必须与策略同口径（累计 & 年化各一份）
         if "bench" in pm.columns:
