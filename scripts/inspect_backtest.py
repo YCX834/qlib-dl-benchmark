@@ -75,7 +75,7 @@ def main():
     for c, mean, cost, note in rows:
         print("  %-11s %-34s %-5s %s" % (c, mean, cost, note))
     print()
-    print("  ⚠️ qlib 源码 backtest/account.py：")
+    print("     qlib 源码 backtest/account.py：")
     print('     return_rate = (now_earning + now_cost) / last_account_value')
     print("     —— 成本被【加回】，好让这一列与旧版 evaluate.py 的定义一致。")
     print("     所以：年化收益该从 account 算，夏普/回撤若用 return 就是零成本口径。")
