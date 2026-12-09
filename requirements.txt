@@ -10,7 +10,7 @@
 #   cvxpy 1.9.3  —— qlib 的组合优化依赖
 #   pyarrow 26.0 —— qlib 的列存格式支持
 #
-# ⚠️ 本机注意事项：
+#    本机注意事项：
 #   - 若在中文用户名的 Windows 上运行，joblib 的 MemmappingPool 会因
 #     resource_tracker 对路径做 ASCII 编码而崩溃。Qlib 的数据加载默认用
 #     multiprocessing 后端，Windows 上每个 worker 重新 init 会极慢。
