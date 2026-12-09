@@ -41,7 +41,7 @@ pycharm64 .
 
 在文件资源管理器里进入 `qlib-dl-benchmark` 文件夹 → 右键 → `打开方式` → PyCharm。
 
-> ⚠️ 如果 PyCharm 启动时卡在"获取目录锁失败"，请改用方式 B——
+> 如果 PyCharm 启动时卡在"获取目录锁失败"，请改用方式 B——
 > 那是中文用户名路径导致 JVM 解码乱码造成的（见 Q4）。
 
 ---
@@ -61,7 +61,7 @@ pycharm64 .
 | Plot report (figures) | 出图 → `results/figures/` | < 10 s |
 | Collect metrics (CSV) | 汇总 → `results/metrics.csv` | < 10 s |
 
-> 💡 **想快速看结果**：先跑 `Refresh metrics (no retrain)`，再跑 `Plot report (figures)`。
+>  **想快速看结果**：先跑 `Refresh metrics (no retrain)`，再跑 `Plot report (figures)`。
 > 不用重训就能拿到全部指标和 5 张图。
 
 ---
@@ -92,7 +92,7 @@ results/
 ├── figures/
 │   ├── fig1_cumulative_return.png     # 累计净值对比
 │   ├── fig2_drawdown.png              # 回撤曲线
-│   ├── fig3_regime.png                # ⭐ 高低波动期表现对比
+│   ├── fig3_regime.png                # 高低波动期表现对比
 │   ├── fig4_metrics_bar.png           # 指标柱状图
 │   └── fig5_ic_timeseries.png         # 滚动 RankIC 时序
 ├── lightgbm_alpha158/metrics.json     # 单实验详细指标
@@ -148,7 +148,7 @@ idea.plugins.path=C:/pycharm_data/plugins
 idea.paths.selector=PyCharmCE2025.2
 ```
 
-> ⚠️ **必须用正斜杠**。Java 的 `.properties` 文件里 `\` 是转义符，
+> **必须用正斜杠**。Java 的 `.properties` 文件里 `\` 是转义符，
 > `C:\pycharm_data\config` 会被解析成 `C:pycharm_dataconfig`（相对路径），
 > 导致 IDE 在项目目录下误建目录、拿不到锁而启动失败。
 
